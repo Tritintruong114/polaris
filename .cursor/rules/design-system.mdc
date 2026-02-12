@@ -1,0 +1,291 @@
+---
+description: Design system guidelines with color palette, typography, spacing, and visual principles
+alwaysApply: true
+---
+
+# Polaris Design System Guidelines
+
+## Color Palette
+
+### Primary Colors
+
+- **Cam Kinetik (#FF4500)**: Primary action color
+  - Use for: Buttons, CTAs, progress indicators, success states, interactive elements
+  - Purpose: Creates immediate dopamine reward feeling when completing goals
+  - Psychology: Activates attention and provides instant gratification, replacing passive blue tones
+
+- **Đen Obsidian (#000000)**: Background and focus color
+  - Use for: Backgrounds, containers, navigation bars
+  - Purpose: Creates "Tunnel Vision" effect, eliminating visual noise
+  - Benefits: Helps users focus completely on bright-colored goals, saves battery on OLED displays
+
+- **Trắng Tuyệt đối (#FFFFFF)**: Data and text color
+  - Use for: Text content, data displays, labels, icons on dark backgrounds
+  - Purpose: Ensures transparency, clarity, and uncompromising personal discipline
+  - Philosophy: Represents absolute clarity and no-nonsense approach to personal accountability
+
+## Typography
+
+### Font Families
+
+- **Display** (`Inter-Black`): Headline mạnh mẽ cho mục tiêu và North Star (Level 0)
+  - Use for: Goal titles, North Star displays, primary CTAs
+  - Alternatives: 'Bebas Neue', 'Druk Wide', 'Inter Display'
+
+- **Body** (`Inter-Regular`): Text thông thường, giải thích
+  - Use for: Body text, descriptions, secondary content
+  - Alternatives: 'Inter', 'Roboto'
+
+- **Data** (`JetBrainsMono-Medium`): Monospace cho số liệu
+  - Use for: Numbers, days, money, completion percentages
+  - Purpose: Gợi nhớ bảng điện tử thể thao
+  - Alternatives: 'JetBrains Mono', 'Roboto Mono'
+
+### Font Weights
+
+- `regular` (400): Standard text
+- `medium` (500): Data displays
+- `bold` (700): Emphasis
+- `heavy` (900): "Tuyên ngôn" mục tiêu, primary buttons
+
+### Font Sizes
+
+- `xs` (12px): Metadata, captions
+- `sm` (14px): Secondary text
+- `base` (16px): Body text chuẩn
+- `lg` (20px): Action buttons
+- `xl` (24px): Section headers
+- `xxl` (32px): Milestone Titles
+- `huge` (48px): North Star / Timer đếm ngược
+
+### Line Heights
+
+- `tight` (1.1): Display text lớn để tạo cảm giác "nén" năng lượng
+- `normal` (1.5): Body text để dễ đọc
+
+## Spacing & Layout
+
+### Spacing Scale (4px grid)
+
+- `none` (0px)
+- `xxs` (4px): Khoảng cách giữa icon và text
+- `xs` (8px): Padding nhỏ trong button
+- `sm` (12px): Gap giữa các items trong list
+- `md` (16px): Padding chuẩn của màn hình (Container)
+- `lg` (24px): Khoảng cách giữa các Section
+- `xl` (32px): Khoảng cách lớn để tách biệt các Level mục tiêu
+- `xxl` (48px): Bottom padding cho Action Button nổi
+
+### Layout
+
+- `hitSlop` (8px): Tăng vùng chạm cho các nút nhỏ trên mobile
+- `nodeSize`: Kích thước các node trong biểu đồ Cây/Constellation
+  - `small` (12px): Action node
+  - `medium` (24px): Sprint node
+  - `large` (48px): Milestone node
+
+## Borders & Radius
+
+### Border Radius
+
+- `none` (0): Dùng cho các thẻ dữ liệu nghiêm túc, tạo cảm giác "Hard"
+- `sm` (4px): Bo nhẹ cho Button để không quá sắc cạnh
+- `md` (8px): Card containers
+- `full` (9999): Dùng cho Avatar, Progress Circle, Graph Nodes (Constellation)
+
+### Border Width
+
+- `hairline` (0.5px): Dùng cho Grid lines mờ trên nền đen
+- `thin` (1px): Viền thông thường
+- `thick` (2px): Viền Focus hoặc Active state
+
+## Motion & Animation
+
+### Duration
+
+- `instant` (100ms): Phản hồi xúc giác tức thì
+- `fast` (250ms): Transition nhỏ
+- `normal` (350ms): Mở modal, chuyển màn hình
+- `slow` (500ms): Vẽ biểu đồ (Path drawing)
+
+### Easing
+
+- `default`: `cubic-bezier(0.25, 0.1, 0.25, 1)` - Easing chuẩn cho UI mượt mà
+- `bounce`: `cubic-bezier(0.175, 0.885, 0.32, 1.275)` - Hiệu ứng "Bùng nổ" khi hoàn thành (Elastic)
+
+### Spring Configurations
+
+- `stiff`: `{ mass: 1, stiffness: 200, damping: 20 }` - Cấu hình vật lý cho thao tác Kéo-Thả (Drag & Drop)
+- `wobbly`: `{ mass: 1, stiffness: 180, damping: 12 }` - Khi sai/Rerouting
+
+## Effects & Shadows
+
+### Opacity
+
+- `disabled` (0.4): Disabled elements
+- `inactive` (0.6): Các Node chưa kích hoạt (Locked)
+- `dim` (0.8): Dimmed content
+
+### Shadows (Glow Effects)
+
+- `glowOrange`: Neon glow cho màu Cam Kinetik trên nền đen
+  - `shadowColor: '#FF4500'`
+  - `shadowOpacity: 0.8`
+  - `shadowRadius: 10`
+  - `elevation: 10` (Android)
+
+- `glowWhite`: White glow effect
+  - `shadowColor: '#FFFFFF'`
+  - `shadowOpacity: 0.5`
+  - `shadowRadius: 5`
+  - `elevation: 5` (Android)
+
+### Strokes (Graph Drawing)
+
+- `connector` (2px): Độ dày nét vẽ cho các đường nối trong Subway Map/Constellation
+- `pathActive` (4px): Đường găng (Critical Path) đang chạy
+- `pathFuture` (1px): Đường nét đứt (Dashed) cho dự kiến
+
+## Components
+
+### Button Component
+
+The Button component (`src/components/Button.tsx`) provides consistent button styling with multiple variants:
+
+**Variants:**
+- `primary`: Cam Kinetik background with white text - use for main CTAs and primary actions
+- `secondary`: Black background with white border and text - use for secondary actions
+- `outline`: Transparent background with Cam Kinetik border and text - use for tertiary actions
+
+**Sizes:**
+- `small`: Compact button (36px height, 14px text)
+- `medium`: Standard button (48px height, 20px text) - default
+- `large`: Prominent button (56px height, 24px text)
+
+**Features:**
+- Uses Display font family with heavy weight (900)
+- Uppercase text with letter spacing
+- Supports loading and disabled states
+
+### GoalNode Component
+
+The GoalNode component (`src/components/GoalNode.tsx`) displays goal nodes on constellation maps:
+
+**Props:**
+- `label`: Text to display in node
+- `size`: 'small' | 'medium' | 'large'
+- `active`: Whether node is active (affects glow effect)
+
+**Usage:**
+```typescript
+import { GoalNode } from './src/components';
+
+<GoalNode label="M1" size="large" active={true} />
+```
+
+### DataCard Component
+
+The DataCard component (`src/components/DataCard.tsx`) displays data metrics:
+
+**Props:**
+- `value`: Number or string value
+- `label`: Description label
+- `unit`: Optional unit (e.g., "days", "%", "$")
+
+**Usage:**
+```typescript
+import { DataCard } from './src/components';
+
+<DataCard value={42} label="Days Remaining" unit="days" />
+```
+
+## Design Principles
+
+### Visual Hierarchy
+- Use Cam Kinetik (#FF4500) to draw attention to primary actions and goals
+- Use Đen Obsidian (#000000) backgrounds to create focus and reduce distractions
+- Use Trắng Tuyệt đối (#FFFFFF) for all text and data to ensure maximum readability
+
+### Contrast and Accessibility
+- Always ensure sufficient contrast between text (white) and backgrounds (black)
+- Use Cam Kinetik sparingly for maximum impact when it appears
+- Test color combinations for accessibility compliance
+
+### Typography Usage
+- Use Display font for goal titles and primary CTAs (uppercase, heavy weight)
+- Use Data font (monospace) for all numeric data
+- Use Body font for descriptions and secondary text
+
+## Implementation Notes
+
+- All design tokens are available in `src/theme/` directory
+- Import from `src/theme` for individual tokens or `src/theme/index` for combined theme object
+- Use components from `src/components` for consistency
+- Consider dark mode as the default (black background)
+- Use Cam Kinetik strategically to create reward moments
+- Follow 4px grid system for spacing
+- Use React Native Reanimated for animations following Motion tokens
+
+## Usage Examples
+
+### Goal Node (Nút Mục tiêu trên Bản đồ)
+```typescript
+import { StyleSheet } from 'react-native';
+import { colors, Layout, Borders, Effects } from './src/theme';
+
+const styles = StyleSheet.create({
+  activeNode: {
+    width: Layout.nodeSize.large, // 48px
+    height: Layout.nodeSize.large,
+    borderRadius: Borders.radius.full, // Tròn vo
+    backgroundColor: colors.background,
+    borderWidth: Borders.width.thick, // 2px
+    borderColor: colors.primary, // Cam Kinetik
+    ...Effects.shadows.glowOrange, // Hiệu ứng phát sáng
+  },
+});
+```
+
+### Primary Action Button
+```typescript
+import { StyleSheet } from 'react-native';
+import { colors, Typography, Spacing, Borders } from './src/theme';
+
+const styles = StyleSheet.create({
+  primaryButton: {
+    backgroundColor: colors.primary, // Cam Kinetik
+    paddingVertical: Spacing.md, // 16px
+    paddingHorizontal: Spacing.xl, // 32px
+    borderRadius: Borders.radius.sm, // Bo nhẹ 4px
+  },
+  buttonText: {
+    fontFamily: Typography.fontFamily.display,
+    fontSize: Typography.sizes.lg, // 20px
+    fontWeight: Typography.weights.heavy, // 900
+    color: colors.text,
+    textTransform: 'uppercase',
+    letterSpacing: 1,
+  },
+});
+```
+
+### Data Card
+```typescript
+import { StyleSheet } from 'react-native';
+import { colors, Typography, Spacing, Borders } from './src/theme';
+
+const styles = StyleSheet.create({
+  card: {
+    backgroundColor: colors.background,
+    borderColor: '#333333',
+    borderWidth: Borders.width.thin,
+    padding: Spacing.md,
+    borderRadius: Borders.radius.none, // Hard edge
+  },
+  valueText: {
+    fontFamily: Typography.fontFamily.data, // Monospace
+    fontSize: Typography.sizes.xxl, // 32px
+    color: colors.text,
+  },
+});
+```

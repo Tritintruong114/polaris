@@ -1,0 +1,32 @@
+---
+description: React Native and Supabase best practices for this project
+alwaysApply: true
+---
+
+# React Native + Supabase Guidelines
+
+## Project Structure
+
+- Keep components in `src/components/`
+- Keep screens in `src/screens/`
+- Keep utilities in `src/utils/`
+- Supabase client is available via `src/lib/supabase.ts`
+
+## Supabase Usage
+
+- Always use the configured Supabase client: `import {supabase} from './src/lib/supabase'`
+- Handle errors appropriately with try-catch blocks
+- Use TypeScript types for database responses when possible
+
+## React Native Patterns
+
+- Use functional components with hooks
+- Prefer `StyleSheet.create()` for styles
+- Use `SafeAreaView` for screens that need safe area handling
+- Keep components focused and reusable
+
+## Code Style
+
+- Use TypeScript for type safety
+- Follow the existing ESLint and Prettier configuration
+- Use meaningful variable and function names

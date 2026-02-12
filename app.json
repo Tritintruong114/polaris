@@ -1,0 +1,20 @@
+{
+  "expo": {
+    "name": "Polaris",
+    "slug": "polaris",
+    "version": "0.0.1",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#ffffff",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.polaris.app"
+    },
+    "android": {
+      "package": "com.polaris.app"
+    }
+  }
+}
